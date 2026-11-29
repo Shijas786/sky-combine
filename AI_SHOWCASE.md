@@ -1,6 +1,6 @@
 # AI-Powered Workflow Story: an AI agent, a JetBrains IDE, and one booth game
 
-Sky Combine was built almost entirely by an AI software engineer (Devin, by Cognition AI), and its final polish pass was done inside **WebStorm 2026.3** — with the AI driving the IDE the way a human developer would: opening the project, reading inlay hints, editing in the editor, running tests in the integrated terminal, committing the result.
+Sky Combine was built almost entirely by an AI software engineering agent, and its final polish pass was done inside **WebStorm 2026.3** — with the AI driving the IDE the way a human developer would: opening the project, reading inlay hints, editing in the editor, running tests in the integrated terminal, committing the result.
 
 This file is the write-up for the *Best AI-Powered Workflow Story* bonus prize.
 
