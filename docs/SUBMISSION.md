@@ -26,7 +26,7 @@ All art, names and audio are original. No game assets and no match data are used
 ## JetBrains tools
 The game was developed and polished in **WebStorm** (2026.3), the JetBrains IDE for TypeScript. Concrete uses, all visible in the commit history and the committed `.idea/` project configuration:
 
-- **TypeScript service and inlay hints** while editing the game code: WebStorm's inline type annotations surfaced the untyped `node:fs` usage in `vite.config.ts`, which led to adding proper `@types/node` types and dropping a `@ts-expect-error` suppression (commit on the `devin/jetbrains-polish` branch).
+- **TypeScript service and inlay hints** while editing the game code: WebStorm's inline type annotations surfaced the untyped `node:fs` usage in `vite.config.ts`, which led to adding proper `@types/node` types and dropping a `@ts-expect-error` suppression.
 - **Dependency auditing and upgrades**: WebStorm's package.json integration highlighted vulnerable versions of vitest's worker dependency (tinypool, two critical advisories); vitest was upgraded to v5, verified with the project's 15 unit tests, bringing `npm audit` to zero.
 - **Integrated test runner and terminal**: `vitest` runs and the production `vite` build were executed from inside the IDE while iterating.
 - **Local History and Git integration** for the final review pass before submission.
