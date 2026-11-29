@@ -44,6 +44,9 @@ Team mode (fan vs fan on two stations), sponsor-branded drills, and a season lea
 ## Built with
 typescript, vite, three.js, webaudio, vitest, github-actions, webstorm, jetbrains
 
+## Video
+https://youtu.be/4neVWghtwIo (2:01, public)
+
 ## Video outline (under 3 minutes)
 1. 0:00 Hook: the attract screen and the one-line pitch.
 2. 0:10 A full run, sped up between drills, at real speed for one moment in each.

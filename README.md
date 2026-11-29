@@ -2,7 +2,7 @@
 
 **Five drills. Two minutes. Are you pro material?**
 
-**Play it:** https://shijas786.github.io/sky-combine/ · Live leaderboard: https://shijas786.github.io/sky-combine/board.html
+**Video:** https://youtu.be/4neVWghtwIo · **Play it:** https://shijas786.github.io/sky-combine/ · Live leaderboard: https://shijas786.github.io/sky-combine/board.html
 
 Sky Combine is a booth mini game for esports events: a fan walks up, grabs the mouse, and runs the same five skills a scout looks for in a pro. Two minutes later they walk away with a scouting report card and a place on the big-screen leaderboard.
 
