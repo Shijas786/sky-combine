@@ -491,13 +491,10 @@ void document.fonts.ready.then(() => {
   });
 });
 
+// `?bot=1` starts an unattended automated run for operators verifying the booth;
+// bot runs are never ranked (see finishRun).
+if (params.get('bot') === '1') setTimeout(() => startRun({ bot: true }), 1500);
+
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  void navigator.serviceWorker
-    .register('./sw.js')
-    .then(() => navigator.serviceWorker.ready)
-    .then((reg) => {
-      const urls = performance.getEntriesByType('resource').map((r) => r.name.split('#')[0]).filter((u) => u.startsWith(location.origin));
-      reg.active?.postMessage({ type: 'precache', urls: [...new Set(urls)] });
-    })
-    .catch(() => undefined);
+  void navigator.serviceWorker.register('./sw.js').catch(() => undefined);
 }
