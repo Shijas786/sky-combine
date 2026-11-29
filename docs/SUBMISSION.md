@@ -2,6 +2,8 @@
 
 Category: **3 - Event Mini Game**
 
+Live demo: https://shijas786.github.io/sky-combine/ (leaderboard: https://shijas786.github.io/sky-combine/board.html) · Source: https://github.com/Shijas786/sky-combine
+
 ## Name
 Sky Combine
 
