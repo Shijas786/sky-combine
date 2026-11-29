@@ -7,3 +7,6 @@ dist
 *.jsonl
 grid-data/
 stl-hackathon-2026-grid-starter/
+
+# JetBrains IDE user state
+.idea/workspace.xml
