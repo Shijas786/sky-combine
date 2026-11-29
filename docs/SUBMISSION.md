@@ -24,7 +24,14 @@ Vite and TypeScript with no framework, so the whole game is a static site. Three
 All art, names and audio are original. No game assets and no match data are used.
 
 ## JetBrains tools
-TO FILL IN after the JetBrains work is done: which tools were used, for what, with concrete examples. Nothing goes here that did not happen.
+The game was developed and polished in **WebStorm** (2026.3), the JetBrains IDE for TypeScript. Concrete uses, all visible in the commit history and the committed `.idea/` project configuration:
+
+- **TypeScript service and inlay hints** while editing the game code: WebStorm's inline type annotations surfaced the untyped `node:fs` usage in `vite.config.ts`, which led to adding proper `@types/node` types and dropping a `@ts-expect-error` suppression (commit on the `devin/jetbrains-polish` branch).
+- **Dependency auditing and upgrades**: WebStorm's package.json integration highlighted vulnerable versions of vitest's worker dependency (tinypool, two critical advisories); vitest was upgraded to v5, verified with the project's 15 unit tests, bringing `npm audit` to zero.
+- **Integrated test runner and terminal**: `vitest` runs and the production `vite` build were executed from inside the IDE while iterating.
+- **Local History and Git integration** for the final review pass before submission.
+
+The `.idea/` project files are included in the repository so judges can open the project in WebStorm exactly as configured.
 
 ## Challenges
 - Making five different drills feel like one game: one palette, one mascot voice, one HUD, and a colour mood per drill.
@@ -35,7 +42,7 @@ TO FILL IN after the JetBrains work is done: which tools were used, for what, wi
 Team mode (fan vs fan on two stations), sponsor-branded drills, and a season leaderboard across events.
 
 ## Built with
-typescript, vite, three.js, webaudio, vitest, github-actions
+typescript, vite, three.js, webaudio, vitest, github-actions, webstorm, jetbrains
 
 ## Video outline (under 3 minutes)
 1. 0:00 Hook: the attract screen and the one-line pitch.

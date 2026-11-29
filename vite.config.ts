@@ -1,4 +1,3 @@
-// @ts-expect-error node types are not installed; vite provides fs at runtime
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { defineConfig } from 'vitest/config';
 import type { Plugin } from 'vite';
