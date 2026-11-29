@@ -43,6 +43,8 @@ Nimbus, the scout drone, talks the player through every step, so the booth needs
 
 ## Run it
 
+Requires Node.js 20.12 or newer (vitest 5 uses `crypto.hash`).
+
 ```bash
 npm ci
 npm run dev        # http://localhost:5173
