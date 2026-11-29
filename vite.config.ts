@@ -10,7 +10,8 @@ function precacheManifest(): Plugin {
     apply: 'build',
     closeBundle() {
       const assets = readdirSync('dist/assets').filter((n: string) => !n.endsWith('.map')).map((n: string) => `assets/${n}`);
-      const pages = ['index.html', 'board.html', 'manifest.webmanifest', 'icon.svg', 'sw.js'];
+      // './' is the directory URL the game is published at; exact cache keys would otherwise miss it offline.
+      const pages = ['./', 'index.html', 'board.html', 'manifest.webmanifest', 'icon.svg', 'sw.js'];
       const sw = readFileSync('dist/sw.js', 'utf8');
       writeFileSync('dist/sw.js', sw.replace('__PRECACHE__', JSON.stringify([...pages, ...assets])));
     },
