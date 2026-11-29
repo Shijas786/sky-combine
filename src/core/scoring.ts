@@ -46,23 +46,35 @@ export function scoreDiscipline(hostileHits: number, hostiles: number, friendlyH
   return toScore((hostileHits - friendlyHits * 2 - strayShots * 0.5) / hostiles);
 }
 
-/** Pings and guesses are paired to maximise the total score (map units 0..1); each guess counts once. */
-export function scoreRecall(pings: Array<{ x: number; y: number }>, guesses: Array<{ x: number; y: number }>, tolerance = 0.2): number {
-  if (!pings.length) return 0;
+export interface RecallMatch {
+  /** Sum of per-ping credit, 0..pings.length. */
+  total: number;
+  /** [pingIndex, guessIndex] for every pairing that earned credit. */
+  pairs: Array<[number, number]>;
+}
+
+/** Pairs pings with guesses to maximise total credit (map units 0..1); each guess counts once. */
+export function matchRecall(pings: Array<{ x: number; y: number }>, guesses: Array<{ x: number; y: number }>, tolerance = 0.2): RecallMatch {
   const value = pings.map((p) => guesses.map((g) => clamp01(1 - Math.hypot(g.x - p.x, g.y - p.y) / tolerance)));
   const used = new Array<boolean>(guesses.length).fill(false);
-  const best = (i: number): number => {
-    if (i === pings.length) return 0;
+  const best = (i: number): RecallMatch => {
+    if (i >= pings.length) return { total: 0, pairs: [] };
     let top = best(i + 1);
     guesses.forEach((_, j) => {
       if (used[j] || value[i][j] <= 0) return;
       used[j] = true;
-      top = Math.max(top, value[i][j] + best(i + 1));
+      const rest = best(i + 1);
       used[j] = false;
+      if (value[i][j] + rest.total > top.total) top = { total: value[i][j] + rest.total, pairs: [[i, j], ...rest.pairs] };
     });
     return top;
   };
-  return toScore(best(0) / pings.length);
+  return best(0);
+}
+
+export function scoreRecall(pings: Array<{ x: number; y: number }>, guesses: Array<{ x: number; y: number }>, tolerance = 0.2): number {
+  if (!pings.length) return 0;
+  return toScore(matchRecall(pings, guesses, tolerance).total / pings.length);
 }
 
 /** Overall rating 40..99: the mean, nudged up by the best skill so specialists are rewarded. */

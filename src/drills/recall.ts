@@ -1,5 +1,5 @@
 import { mulberry32, range } from '../core/rng';
-import { scoreRecall } from '../core/scoring';
+import { matchRecall, scoreRecall } from '../core/scoring';
 import type { Drill, DrillContext, DrillResult } from './types';
 
 interface Point {
@@ -28,6 +28,7 @@ export class RecallDrill implements Drill {
   private elapsed = 0;
   private pings: Point[] = [];
   private guesses: Point[] = [];
+  private match: Array<[number, number]> = [];
   private scores: number[] = [];
   private blocks: Array<{ x: number; y: number; w: number; h: number }> = [];
 
@@ -77,6 +78,7 @@ export class RecallDrill implements Drill {
   }
 
   private reveal(): void {
+    this.match = matchRecall(this.pings, this.guesses).pairs;
     const score = scoreRecall(this.pings, this.guesses);
     this.scores.push(score);
     this.phase = 'reveal';
@@ -157,14 +159,12 @@ export class RecallDrill implements Drill {
     if (this.phase === 'show' || this.phase === 'reveal') this.pings.forEach((p) => dot(p, '#ff3d6e', 11, ring));
     if (this.phase === 'place' || this.phase === 'reveal') this.guesses.forEach((p) => dot(p, '#7df9ff', 8, 1));
     if (this.phase === 'reveal') {
-      const free = [...this.guesses];
       g.setLineDash([6, 6]);
       g.strokeStyle = 'rgba(255,255,255,0.6)';
       g.lineWidth = 2;
-      for (const p of this.pings) {
-        if (!free.length) break;
-        free.sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y));
-        const q = free.shift()!;
+      for (const [pi, gi] of this.match) {
+        const p = this.pings[pi];
+        const q = this.guesses[gi];
         g.beginPath();
         g.moveTo(p.x * S, p.y * S);
         g.lineTo(q.x * S, q.y * S);

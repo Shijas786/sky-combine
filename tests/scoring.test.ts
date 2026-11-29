@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  archetypeFor, median, overallRating, scoreDiscipline, scoreFlick, scoreReaction, scoreRecall, scoreTracking, tierFor,
+  archetypeFor, matchRecall, median, overallRating, scoreDiscipline, scoreFlick, scoreReaction, scoreRecall, scoreTracking, tierFor,
   type Stats,
 } from '../src/core/scoring';
 
@@ -68,5 +68,13 @@ describe('scoring', () => {
       { x: 0.4, y: 0.2 },
     ];
     expect(scoreRecall(pings, [{ x: 0.4, y: 0.2 }])).toBe(50);
+  });
+
+  it('reports which guess matched which ping', () => {
+    const pings = [
+      { x: 0.2, y: 0.2 },
+      { x: 0.4, y: 0.2 },
+    ];
+    expect(matchRecall(pings, [{ x: 0.4, y: 0.2 }]).pairs).toEqual([[1, 0]]);
   });
 });
